@@ -1,0 +1,80 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+html,
+body {
+  background: #05070e;
+  color: #e8eaf0;
+  min-height: 100%;
+}
+
+body {
+  background-image:
+    radial-gradient(1100px 500px at 80% -10%, rgba(245, 197, 24, 0.09), transparent 60%),
+    radial-gradient(900px 480px at -10% 30%, rgba(34, 255, 136, 0.05), transparent 55%),
+    radial-gradient(700px 700px at 50% 120%, rgba(120, 80, 255, 0.06), transparent 60%);
+  background-attachment: fixed;
+}
+
+@layer components {
+  .glass {
+    background: linear-gradient(160deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.02));
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(255, 255, 255, 0.09);
+  }
+
+  .glass-gold {
+    background: linear-gradient(160deg, rgba(245, 197, 24, 0.12), rgba(255, 255, 255, 0.03));
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(245, 197, 24, 0.35);
+  }
+
+  .text-gold-gradient {
+    background: linear-gradient(180deg, #ffe566 0%, #f5c518 45%, #b8860b 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .btn-gold {
+    @apply relative inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-b from-gold-light to-gold px-5 py-3 font-bold text-black shadow-gold transition active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-white/15 bg-white/5 px-5 py-3 font-semibold text-white/90 transition hover:border-gold/50 hover:text-gold active:scale-[0.98];
+  }
+
+  .input-dark {
+    @apply w-full rounded-xl border border-white/10 bg-black/40 px-4 py-3 text-white placeholder-white/35 outline-none transition focus:border-gold/70 focus:ring-2 focus:ring-gold/25;
+  }
+
+  .chip {
+    @apply inline-flex items-center gap-1 rounded-full border border-gold/30 bg-gold/10 px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wide text-gold;
+  }
+}
+
+/* thin dark scrollbar */
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+*::-webkit-scrollbar-thumb {
+  background: rgba(245, 197, 24, 0.35);
+  border-radius: 8px;
+}
+*::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.skeleton {
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.05) 25%, rgba(245, 197, 24, 0.12) 50%, rgba(255, 255, 255, 0.05) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 2.2s linear infinite;
+}
