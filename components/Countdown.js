@@ -3,13 +3,13 @@
 import { formatMs, useCountdown } from '@/lib/hooks';
 
 // Live mm:ss countdown badge for a pending transaction.
-export default function Countdown({ completesAt, doneLabel = 'Completed' }) {
+export default function Countdown({ completesAt, doneLabel = 'সম্পন্ন' }) {
   const remaining = useCountdown(completesAt);
 
   if (remaining <= 0) {
     return (
       <span className="inline-flex items-center gap-1 rounded-full bg-neon/15 px-2 py-0.5 text-[11px] font-bold text-neon">
-        ✓ {doneLabel}
+        {doneLabel}
       </span>
     );
   }

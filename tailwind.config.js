@@ -7,24 +7,29 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        ink: '#05070e',
-        navy: '#0a0f1e',
-        panel: '#0d1426',
+        ink: '#0a0908',
+        panel: '#151214',
+        surface: '#1d181a',
         gold: {
           DEFAULT: '#f5c518',
           light: '#ffe566',
           dark: '#b8860b',
         },
+        crimson: {
+          DEFAULT: '#e01b3c',
+          dark: '#9f0f28',
+          light: '#ff4d65',
+        },
         neon: '#22ff88',
-        danger: '#ff3b5c',
       },
       fontFamily: {
-        display: ['Georgia', 'Times New Roman', 'serif'],
-        sans: ['Segoe UI', 'system-ui', '-apple-system', 'sans-serif'],
+        display: ['Impact', 'Arial Black', 'Haettenschweiler', 'sans-serif'],
+        sans: ['Segoe UI', 'system-ui', '-apple-system', 'Noto Sans Bengali', 'sans-serif'],
       },
       boxShadow: {
         gold: '0 0 24px rgba(245, 197, 24, 0.35)',
         'gold-lg': '0 0 44px rgba(245, 197, 24, 0.5)',
+        crimson: '0 0 24px rgba(224, 27, 60, 0.4)',
         neon: '0 0 20px rgba(34, 255, 136, 0.4)',
       },
       keyframes: {
@@ -50,7 +55,7 @@ module.exports = {
         },
       },
       animation: {
-        marquee: 'marquee 22s linear infinite',
+        marquee: 'marquee 26s linear infinite',
         shimmer: 'shimmer 2.2s linear infinite',
         floaty: 'floaty 3.5s ease-in-out infinite',
         pulseGlow: 'pulseGlow 2.2s ease-in-out infinite',

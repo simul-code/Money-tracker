@@ -7,7 +7,7 @@ import Header from './Header';
 import BottomNav from './BottomNav';
 
 // Client shell: hydrates the persisted store, starts the 10-minute
-// transaction watcher and renders the app chrome (header + bottom nav).
+// transaction watcher and renders chrome (header + bottom nav).
 export default function AppShell({ children }) {
   const [ready, setReady] = useState(false);
   useTxTicker();
@@ -29,9 +29,12 @@ export default function AppShell({ children }) {
 
   if (!ready) {
     return (
-      <div className="flex min-h-screen flex-col items-center justify-center gap-4">
-        <div className="h-14 w-14 animate-spin rounded-full border-4 border-gold/25 border-t-gold" />
-        <p className="text-sm tracking-widest text-gold/80">TAKABONDHU</p>
+      <div className="flex min-h-screen flex-col items-center justify-center gap-3">
+        <div className="h-12 w-12 animate-spin rounded-full border-4 border-gold/25 border-t-gold" />
+        <p className="text-xl tracking-widest">
+          <span className="logo-type">KING</span>
+          <span className="logo-seven">777</span>
+        </p>
       </div>
     );
   }

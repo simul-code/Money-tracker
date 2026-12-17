@@ -8,29 +8,29 @@
 
 html,
 body {
-  background: #05070e;
-  color: #e8eaf0;
+  background: #0a0908;
+  color: #ece7e8;
   min-height: 100%;
 }
 
 body {
   background-image:
-    radial-gradient(1100px 500px at 80% -10%, rgba(245, 197, 24, 0.09), transparent 60%),
-    radial-gradient(900px 480px at -10% 30%, rgba(34, 255, 136, 0.05), transparent 55%),
-    radial-gradient(700px 700px at 50% 120%, rgba(120, 80, 255, 0.06), transparent 60%);
+    radial-gradient(1000px 460px at 85% -10%, rgba(224, 27, 60, 0.10), transparent 60%),
+    radial-gradient(900px 460px at -10% 25%, rgba(245, 197, 24, 0.07), transparent 55%),
+    radial-gradient(700px 700px at 50% 120%, rgba(245, 197, 24, 0.05), transparent 60%);
   background-attachment: fixed;
 }
 
 @layer components {
   .glass {
-    background: linear-gradient(160deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.02));
+    background: linear-gradient(160deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.02));
     backdrop-filter: blur(14px);
     -webkit-backdrop-filter: blur(14px);
     border: 1px solid rgba(255, 255, 255, 0.09);
   }
 
   .glass-gold {
-    background: linear-gradient(160deg, rgba(245, 197, 24, 0.12), rgba(255, 255, 255, 0.03));
+    background: linear-gradient(160deg, rgba(245, 197, 24, 0.10), rgba(255, 255, 255, 0.03));
     backdrop-filter: blur(14px);
     -webkit-backdrop-filter: blur(14px);
     border: 1px solid rgba(245, 197, 24, 0.35);
@@ -43,24 +43,46 @@ body {
     color: transparent;
   }
 
+  /* KING777 logo type — heavy display face, gold face + red aura */
+  .logo-type {
+    font-family: Impact, 'Arial Black', sans-serif;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    background: linear-gradient(180deg, #fff3c4 0%, #f5c518 48%, #c98a0a 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    filter: drop-shadow(0 2px 0 rgba(159, 15, 40, 0.9)) drop-shadow(0 0 12px rgba(245, 197, 24, 0.45));
+  }
+
+  .logo-seven {
+    font-family: Impact, 'Arial Black', sans-serif;
+    color: #ff3d4e;
+    text-shadow: 0 1px 0 #7a0a1c, 0 0 14px rgba(224, 27, 60, 0.75);
+    -webkit-text-stroke: 1px rgba(255, 227, 150, 0.65);
+  }
+
   .btn-gold {
-    @apply relative inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-b from-gold-light to-gold px-5 py-3 font-bold text-black shadow-gold transition active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50;
+    @apply relative inline-flex items-center justify-center gap-2 rounded-lg bg-gradient-to-b from-gold-light to-gold px-5 py-2.5 font-bold text-black shadow-gold transition active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .btn-red {
+    @apply relative inline-flex items-center justify-center gap-2 rounded-lg bg-gradient-to-b from-crimson-light to-crimson px-5 py-2.5 font-bold text-white shadow-crimson transition active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50;
   }
 
   .btn-ghost {
-    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-white/15 bg-white/5 px-5 py-3 font-semibold text-white/90 transition hover:border-gold/50 hover:text-gold active:scale-[0.98];
+    @apply inline-flex items-center justify-center gap-2 rounded-lg border border-white/15 bg-white/5 px-5 py-2.5 font-semibold text-white/90 transition hover:border-gold/50 hover:text-gold active:scale-[0.98];
   }
 
   .input-dark {
-    @apply w-full rounded-xl border border-white/10 bg-black/40 px-4 py-3 text-white placeholder-white/35 outline-none transition focus:border-gold/70 focus:ring-2 focus:ring-gold/25;
+    @apply w-full rounded-lg border border-white/10 bg-black/50 px-4 py-3 text-white placeholder-white/35 outline-none transition focus:border-gold/70 focus:ring-2 focus:ring-gold/25;
   }
 
   .chip {
-    @apply inline-flex items-center gap-1 rounded-full border border-gold/30 bg-gold/10 px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wide text-gold;
+    @apply inline-flex items-center gap-1 rounded border border-gold/30 bg-gold/10 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-gold;
   }
 }
 
-/* thin dark scrollbar */
 *::-webkit-scrollbar {
   width: 8px;
   height: 8px;
@@ -71,6 +93,14 @@ body {
 }
 *::-webkit-scrollbar-track {
   background: rgba(255, 255, 255, 0.04);
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }
 
 .skeleton {
