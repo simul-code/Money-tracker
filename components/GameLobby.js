@@ -42,7 +42,10 @@ function GameCard({ game, index, fav, onFav }) {
           <Link href={`/game/${game.id}`} className="btn-gold !py-1.5 text-xs">
             এখন খেলুন
           </Link>
-          <Link href={`/demo/slots/${game.id}`} className="btn-ghost !border-gold/60 !px-4 !py-1.5 !text-xs !text-gold">
+          <Link
+            href={game.cats.includes('crash') ? `/demo/crash/${game.id}` : `/demo/slots/${game.id}`}
+            className="btn-ghost !border-gold/60 !px-4 !py-1.5 !text-xs !text-gold"
+          >
             ফ্রি ট্রায়াল
           </Link>
         </div>

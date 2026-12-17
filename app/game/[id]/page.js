@@ -90,10 +90,10 @@ export default function GamePage() {
         </div>
       </div>
 
-      {/* Demo slot game via iframe */}
+      {/* Provider-style demo game via iframe (crash vs slot) */}
       <iframe
         ref={iframeRef}
-        src={`/demo/slots/${game.id}`}
+        src={game.cats.includes('crash') ? `/demo/crash/${game.id}` : `/demo/slots/${game.id}`}
         title={game.name}
         className="h-full w-full flex-1 border-0 bg-black"
         allow="autoplay; fullscreen"
